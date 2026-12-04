@@ -153,12 +153,14 @@ section.alt{background:var(--sand);border-block:1px solid var(--edge)}
 .svc-row a.book{font-size:13.5px;color:var(--gold-deep);border-bottom:1px solid var(--gold);padding-bottom:1px;white-space:nowrap}
 
 .eq{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.eq-card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;min-height:210px;transition:border-color .18s ease,transform .18s ease}
+.eq-card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:border-color .18s ease,transform .18s ease}
 .eq-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.eq-card .idx{font-family:var(--serif);font-size:12.5px;letter-spacing:.18em;color:var(--gold-deep)}
-.eq-card h3{font-size:1.06rem;line-height:1.3}
-.eq-card p{font-size:14.5px;color:var(--muted);margin-top:auto}
-.eq-card .tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}
+.eq-card .eq-photo{aspect-ratio:4/3;background:var(--sand);border-bottom:1px solid var(--edge);overflow:hidden}
+.eq-card .eq-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.eq-card:hover .eq-photo img{transform:scale(1.03)}
+.eq-card h3{font-size:1.06rem;line-height:1.3;margin:20px 24px 0}
+.eq-card p{font-size:14.5px;color:var(--muted);margin:8px 24px 0;flex:1}
+.eq-card .tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);border-top:1px solid var(--edge);padding:12px 24px 0;margin:14px 24px 24px}
 
 .docs-cta{margin-top:34px}
 .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
@@ -206,6 +208,10 @@ section.alt{background:var(--sand);border-block:1px solid var(--edge)}
   radial-gradient(circle at 62% 46%,rgba(169,134,91,.4) 0 6px,transparent 7px),
   var(--sand)}
 .map .art span{position:absolute;left:50%;top:46%;transform:translate(-50%,10px);background:var(--surface);border:1px solid var(--edge);font-size:12.5px;padding:5px 11px;border-radius:100px}
+.map .art.photo{background:none;display:block;overflow:hidden;flex:none;aspect-ratio:3/2;min-height:0}
+.map .art.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.map .art.photo:hover img{transform:scale(1.03)}
+.map .art.photo span{left:14px;bottom:14px;top:auto;transform:none;font-size:12px}
 .map .foot{padding:18px 22px;background:var(--surface);border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
 .req{margin-top:34px;padding-top:22px;border-top:1px solid var(--edge);font-size:13.5px;color:var(--muted);line-height:1.8}
 
@@ -299,8 +305,8 @@ dialog::backdrop{background:rgba(43,38,32,.45);backdrop-filter:blur(2px)}
 .wide .wi{border-top:1px solid rgba(246,238,225,.35);padding-top:14px}
 .wide .wi .k{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#D8C4A4;margin-bottom:6px}
 .wide .wi .v{font-family:var(--serif);font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.35}
-.svc-row button.book,.spec-card button.book{padding:0;border:0;border-bottom:1px solid var(--gold);background:none;font-size:13.5px;color:var(--gold-deep);white-space:nowrap;cursor:pointer}
-.svc-row button.book:hover,.spec-card button.book:hover{color:var(--ink)}
+.svc-row .book,.spec-card .book{padding:0;border:0;border-bottom:1px solid var(--gold);background:none;font-size:13.5px;color:var(--gold-deep);white-space:nowrap;cursor:pointer}
+.svc-row .book:hover,.spec-card .book:hover{color:var(--ink)}
 .svc-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(22px,3vw,40px)}
 .svc-index h3{font-size:1.05rem;margin-bottom:12px}
 .svc-index ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -316,7 +322,7 @@ dialog::backdrop{background:rgba(43,38,32,.45);backdrop-filter:blur(2px)}
 @media (max-width:640px){
   .svc-row{grid-template-columns:1fr auto;gap:4px 12px}
   .svc-row .price{justify-self:end}
-  .svc-row button.book{grid-column:1/-1;justify-self:start}
+  .svc-row .book{grid-column:1/-1;justify-self:start}
 }
 footer.site .docs-foot{margin-top:40px;padding-top:24px;border-top:1px solid rgba(233,223,208,.16)}
 footer.site .docs{margin-top:0;border-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 30px}
@@ -368,7 +374,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     </nav>
     <div class="head-actions">
       <span class="head-phone">+7 (912)-295-23-45</span>
-      <button class="btn small" type="button" data-open-booking="">Записаться</button>
+      <a class="btn small" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться</a>
       <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainnav"><span></span></button>
     </div>
   </div>
@@ -390,7 +396,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       </span>
       <p class="lead">Каждый визит — момент, когда мир ненадолго перестаёт торопиться и всё внимание принадлежит только вам. Мы выступаем как персональный партнёр по здоровью и эстетике: берём ответственность за путь пациента и обеспечиваем ощущение спокойствия, уверенности и заботы на каждом этапе — от первой консультации до финального результата.</p>
       <div class="hero-cta">
-        <button class="btn" type="button" data-open-booking="">Записаться на прием</button>
+        <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться на прием</a>
       </div>
     
 </section>
@@ -403,14 +409,6 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
 
 <section id="about">
 <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>Клиника, в которой<br>не торопят</h2>
-        <p class="lead">Мы начинали как небольшой кабинет косметологии и выросли в клинику эстетической медицины с полным парком аппаратов и собственной дерматологической службой.</p>
-      </div>
-      <a class="btn ghost" href="#contacts">Контакты и запись</a>
-    </div>
-
     <div class="about-grid">
       <div>
         <h3>О клинике</h3>
@@ -421,7 +419,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       </div>
       <div>
         <ul class="adv">
-          <li><span class="n"></span><div><b>Врачебный подход</b><span>Каждую процедуру назначает и выполняет специалист с медицинским образованием и действующим сертификатом.</span></div></li>
+          <li><span class="n"></span><div><b>Медицинский подход</b><span>Каждую процедуру назначает и выполняет специалист с медицинским образованием и действующим сертификатом.</span></div></li>
           <li><span class="n"></span><div><b><a href="#services">Диагностика до процедуры</a></b><span>Осмотр, сбор анамнеза и определение фототипа — до обсуждения методики и стоимости.</span></div></li>
           <li><span class="n"></span><div><b><a href="#equipment">Оборудование</a></b><span>Аппараты в собственности клиники, сервисное обслуживание по регламенту производителя.</span></div></li>
         </ul>
@@ -438,7 +436,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <h2>Услуги клиники</h2>
         <p class="lead">В арсенале клиники — методы врачебной косметологии, где точность сочетается с бережным отношением к коже.</p>
       </div>
-      <button class="btn ghost" type="button" data-open-booking="">Записаться на прием</button>
+      <a class="btn ghost" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться на прием</a>
     </div>
 
     <div class="svc">
@@ -485,10 +483,10 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
           <p>Методы глубокого обновления и коррекции возрастных изменений. Точность аппарата сочетается с бережным отношением к коже.</p>
           <div class="svc-detail">
             <h4>RF-лифтинг (DUET V)</h4>
-            <p>Радиочастотная система для лифтинга. Врач подбирает протокол после осмотра и консультации.</p>
+            <p>Радиочастотная система для лифтинга. Специалист подбирает протокол после осмотра и консультации.</p>
             <div class="svc-steps">
               <div><b>Как проходит</b><span>Консультация и подбор протокола · очищение и нанесение контактного геля · обработка зоны манипулой 30–60 минут · успокаивающее средство и рекомендации.</span></div>
-              <div><b>Противопоказания</b><span>Беременность, кардиостимулятор, острые воспаления, свежий загар — окончательное решение принимает врач.</span></div>
+              <div><b>Противопоказания</b><span>Беременность, кардиостимулятор, острые воспаления, свежий загар — окончательное решение принимает специалист.</span></div>
             </div>
           </div>
           <div class="svc-detail">
@@ -570,15 +568,60 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       </div>
     </div>
     <div class="eq">
-      <article class="eq-card"><span class="idx">01</span><h3>DUET V</h3><p>Радиочастотная (RF) система для RF-лифтинга.</p><span class="tag">RF-лифтинг</span></article>
-      <article class="eq-card"><span class="idx">02</span><h3>ELISYS</h3><p>Универсальный аппарат, сочетающий инвазивную (с микроиглами) и неинвазивную радиочастотную методики, дополнен LED-терапией.</p><span class="tag">Микроигольчатый RF + LED</span></article>
-      <article class="eq-card"><span class="idx">03</span><h3>ENDYMED</h3><p>Аппаратная платформа для аппаратной косметологии.</p><span class="tag">Аппаратная косметология</span></article>
-      <article class="eq-card"><span class="idx">04</span><h3>Ellipse Nordlys</h3><p>Многофункциональная физиотерапевтическая система: интенсивный импульсный свет и фракционный лазер для лечения дефектов кожи, пигментации, сосудов, рубцов и постакне.</p><span class="tag">IPL + фракционный лазер</span></article>
-      <article class="eq-card"><span class="idx">05</span><h3>COCOON MEDICAL PRIMELASE</h3><p>Медицинский диодный лазер для лазерного омоложения, шлифовки, удаления рубцов, шрамов и пигментных пятен, лечения постакне.</p><span class="tag">Диодный лазер</span></article>
-      <article class="eq-card"><span class="idx">06</span><h3>Ulthera System</h3><p>Технология микросфокусированного ультразвука — выраженный SMAS-лифтинг-эффект без операции.</p><span class="tag">Ультразвуковой SMAS-лифтинг</span></article>
-      <article class="eq-card"><span class="idx">07</span><h3>Александритовый лазер Motus</h3><p>Технология Moveo «в движении» для комфортной лазерной эпиляции без анестезии.</p><span class="tag">Александритовый лазер</span></article>
-      <article class="eq-card"><span class="idx">08</span><h3>HydraFacial</h3><p>Система механического очищения, вакуумного воздействия и доставки активных веществ в кожу.</p><span class="tag">Очищение и гидратация</span></article>
-      <article class="eq-card"><span class="idx">09</span><h3>Eve Lab</h3><p>3D-сканирование лица за 25 секунд с ИИ-анализом для безупречной диагностики и персонализированных планов лечения.</p><span class="tag">Диагностика и 3D-анализ</span></article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-duet-v.jpg" alt="DUET V" loading="lazy" width="1400" height="1050"></div>
+        <h3>DUET V</h3>
+        <p>RF-система (радиочастотная) для лифтинга.</p>
+        <span class="tag">RF-лифтинг</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-ellisys-sense.jpg" alt="Ellisys Sense" loading="lazy" width="1400" height="1050"></div>
+        <h3>Ellisys Sense</h3>
+        <p>Аппарат фракционного микроигольчатого RF-лифтинга (радиочастотного лифтинга).</p>
+        <span class="tag">Микроигольчатый RF</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-endymed.jpg" alt="ENDYMED" loading="lazy" width="1400" height="1050"></div>
+        <h3>ENDYMED</h3>
+        <p>Аппаратная платформа для аппаратной косметологии.</p>
+        <span class="tag">Аппаратная косметология</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-nordlys.jpg" alt="Nordlys" loading="lazy" width="1400" height="1050"></div>
+        <h3>Nordlys</h3>
+        <p>Многофункциональная косметологическая платформа с технологией селективного фототермолиза.</p>
+        <span class="tag">IPL / фототермолиз</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-primelase.jpg" alt="COCOON MEDICAL PRIMELASE" loading="lazy" width="1400" height="1050"></div>
+        <h3>COCOON MEDICAL PRIMELASE</h3>
+        <p>Медицинский диодный лазер для лазерного омоложения, шлифовки, удаления рубцов, шрамов и пигментных пятен, лечения постакне.</p>
+        <span class="tag">Диодный лазер</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-ulthera.jpg" alt="Ulthera System" loading="lazy" width="1400" height="1050"></div>
+        <h3>Ulthera System</h3>
+        <p>Технология микросфокусированного ультразвука, которая позволяет добиться выраженного лифтинг-эффекта без операции.</p>
+        <span class="tag">SMAS-лифтинг</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-motus.jpg" alt="Александритовый лазер Motus" loading="lazy" width="1400" height="1050"></div>
+        <h3>Александритовый лазер Motus</h3>
+        <p>Технология Moveo «в движении» для комфортной лазерной эпиляции без анестезии.</p>
+        <span class="tag">Александритовый лазер</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-hydrafacial.jpg" alt="HydraFacial" loading="lazy" width="1400" height="1050"></div>
+        <h3>HydraFacial</h3>
+        <p>Система механического очищения, вакуумного воздействия и доставки активных веществ в кожу.</p>
+        <span class="tag">Очищение и гидратация</span>
+      </article>
+      <article class="eq-card">
+        <div class="eq-photo"><img src="eq-eve-lab.jpg" alt="Eve Lab" loading="lazy" width="1400" height="1050"></div>
+        <h3>Eve Lab</h3>
+        <p>3D-сканирование лица за 25 секунд с ИИ-анализом для безупречной диагностики, персональных планов лечения и видимых результатов.</p>
+        <span class="tag">3D-диагностика</span>
+      </article>
     </div>
   </div>
 </section>
@@ -588,43 +631,43 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     <div class="head">
       <div>
         <span class="num">Наша команда</span>
-        <h2>Врачи, к которым<br>возвращаются</h2>
-        <p class="lead">У каждого специалиста — своё направление и своё расписание. На консультацию можно записаться к конкретному врачу.</p>
+        <h2>Специалисты, к которым<br>возвращаются</h2>
+        <p class="lead">У каждого специалиста — своё направление и своё расписание. На консультацию можно записаться к конкретному специалисту.</p>
       </div>
-      <button class="btn ghost" type="button" data-open-booking="">Записаться к врачу</button>
+      <a class="btn ghost" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться к специалисту</a>
     </div>
     <div class="spec">
       <article class="spec-card">
         <span class="mono" aria-hidden="true">АВ</span>
         <h3>Анна Верещагина</h3>
-        <p class="role">Главный врач, дерматовенеролог, косметолог</p>
+        <p class="role">Главный специалист, дерматовенеролог, косметолог</p>
         <span class="exp">Стаж 16 лет</span>
         <div class="chips"><span>Инъекционная косметология</span><span>Контурная пластика</span><span>Лазерные методики</span></div>
-        <button class="book" type="button" data-open-booking="">Расписание и запись</button>
+        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
       </article>
       <article class="spec-card">
         <span class="mono" aria-hidden="true">МС</span>
         <h3>Марина Соколова</h3>
-        <p class="role">Врач-косметолог, дерматолог</p>
+        <p class="role">Специалист-косметолог, дерматолог</p>
         <span class="exp">Стаж 11 лет</span>
         <div class="chips"><span>Аппаратная косметология</span><span>RF-лифтинг</span><span>IPL-терапия</span></div>
-        <button class="book" type="button" data-open-booking="">Расписание и запись</button>
+        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
       </article>
       <article class="spec-card">
         <span class="mono" aria-hidden="true">ЕК</span>
         <h3>Елена Ким</h3>
-        <p class="role">Врач-косметолог</p>
+        <p class="role">Специалист-косметолог</p>
         <span class="exp">Стаж 9 лет</span>
         <div class="chips"><span>Пилинги</span><span>Уходовые программы</span><span>Лечение акне</span></div>
-        <button class="book" type="button" data-open-booking="">Расписание и запись</button>
+        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
       </article>
       <article class="spec-card">
         <span class="mono" aria-hidden="true">ОД</span>
         <h3>Ольга Дёмина</h3>
-        <p class="role">Врач-дерматовенеролог</p>
+        <p class="role">Специалист-дерматовенеролог</p>
         <span class="exp">Стаж 13 лет</span>
         <div class="chips"><span>Лазерная эпиляция</span><span>Удаление новообразований</span><span>Дерматоскопия</span></div>
-        <button class="book" type="button" data-open-booking="">Расписание и запись</button>
+        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
       </article>
     </div>
   </div>
@@ -636,14 +679,14 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       <div>
         <span class="num">Акции и сертификаты</span>
         <h2>Спокойные предложения<br>без давления</h2>
-        <p class="lead">Акции действуют на конкретные услуги и не отменяют консультацию врача. Сертификат можно потратить на любую процедуру из прайса.</p>
+        <p class="lead">Акции действуют на конкретные услуги и не отменяют консультацию специалиста. Сертификат можно потратить на любую процедуру из прайса.</p>
       </div>
     </div>
     <div class="promos">
       <article class="promo">
         <span class="badge">−20%</span>
         <h3>Первое знакомство с клиникой</h3>
-        <p>Скидка на первую аппаратную процедуру после консультации врача-косметолога.</p>
+        <p>Скидка на первую аппаратную процедуру после консультации специалиста-косметолога.</p>
         <span class="until">До 31 декабря · по предварительной записи</span>
       </article>
       <article class="promo">
@@ -664,7 +707,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <h3>Подарочный сертификат</h3>
         <p>Номинал на выбор: 5 000, 10 000 или 15 000 ₽. Сертификат оформляется на приёме или по телефону, действует 12 месяцев и не привязан к конкретной процедуре.</p>
       </div>
-      <button class="btn" type="button" data-open-booking="">Оформить сертификат</button>
+      <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Оформить сертификат</a>
     </div>
   </div>
 </section>
@@ -677,7 +720,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <h2>Список услуг</h2>
         <p class="lead">Короткий перечень без описаний: направления, методики и длительность. Стоимость и состав курса подтверждает администратор при записи.</p>
       </div>
-      <button class="btn ghost" type="button" data-open-booking="">Записаться</button>
+      <a class="btn ghost" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться</a>
     </div>
     <div class="svc-index">
       <div>
@@ -730,7 +773,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <h2>Как нас найти</h2>
         <p class="lead">Клиника в центре Екатеринбурга, в пяти минутах от метро. Есть парковка для пациентов.</p>
       </div>
-      <button class="btn" type="button" data-open-booking="">Записаться</button>
+      <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться</a>
     </div>
     <div class="contact-grid">
       <div class="info">
@@ -747,10 +790,13 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         </div>
       </div>
       <div class="map">
-        <div class="art" role="img" aria-label="Схема расположения клиники на карте"><span>ул. Учителей, 8к3</span></div>
+        <a class="art photo" href="https://yandex.ru/maps/org/estetic_clinic/38351094489/?ll=60.633901%2C56.863420&z=16" target="_blank" rel="noopener" aria-label="Estetic Clinic на Яндекс.Картах">
+          <img src="clinic-reception.jpg" alt="Ресепшн клиники Estetic Clinic" loading="lazy" width="1400" height="933">
+          <span>ул. Учителей, 8к3</span>
+        </a>
         <div class="foot">
           <span>5 минут от метро «Площадь 1905 года»</span>
-          <a class="btn ghost small" href="https://yandex.ru/maps" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
+          <a class="btn ghost small" href="https://yandex.ru/maps/org/estetic_clinic/38351094489/?ll=60.633901%2C56.863420&z=16" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
         </div>
       </div>
     </div>
@@ -764,26 +810,25 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <span class="num">Отзывы</span>
         <h2>Что говорят пациенты</h2>
       </div>
-      <a class="btn ghost" href="https://yandex.ru/maps" target="_blank" rel="noopener">Все отзывы на карте</a>
+      <a class="btn ghost" href="https://yandex.ru/maps/org/estetic_clinic/38351094489/reviews/?ll=60.633901%2C56.863420&z=16" target="_blank" rel="noopener">Все отзывы на карте</a>
     </div>
     <div class="reviews">
       <article class="review">
         <span class="stars" aria-label="Оценка 5 из 5">★★★★★</span>
-        <p>Пришла за лазерной эпиляцией, а в итоге прошла консультацию дерматолога и курс лечения акне. Никто не навязывал лишнего, всё объяснили по шагам.</p>
-        <footer>Ирина, 29 лет · лазерная эпиляция</footer>
+        <p>Нашла постоянное место для комплексного ухода за кожей. Была на приёме у специалиста Горбатовой Дарьи Сергеевны: консультация длилась более часа, подробно разобрали все вопросы. Провели первую процедуру — всё отлично, план составлен, будем следовать.</p>
+        <footer>Дания · Яндекс.Карты · 11 ноября</footer>
       </article>
       <article class="review">
         <span class="stars" aria-label="Оценка 5 из 5">★★★★★</span>
-        <p>Делала SMAS-лифтинг у Марины Сергеевны. Понравилось, что сразу сказали, сколько процедур нужно и какой результат реально ждать.</p>
-        <footer>Наталья, 44 года · SMAS-лифтинг</footer>
+        <p>Решилась наконец сделать лазерную эпиляцию и не пожалела. Очень понравилось профессиональное отношение косметолога-эстетиста Окуневой Екатерины Владимировны: подробно рассказала обо всех нюансах, ответила на вопросы. Процедура прошла комфортно благодаря современному оборудованию. Уже после первого сеанса результат порадовал.</p>
+        <footer>Анастасия П. · Яндекс.Карты · 4 октября 2025</footer>
       </article>
       <article class="review">
         <span class="stars" aria-label="Оценка 5 из 5">★★★★★</span>
-        <p>Хожу на пилинг перед мероприятиями. Кожа спокойная, покраснение уходит к вечеру, и всегда есть свободное время в расписании.</p>
-        <footer>Анна, 34 года · пилинг</footer>
+        <p>Впечатления исключительно положительные: уютный интерьер, внимательный персонал и высокий уровень профессионализма специалистов. Особенно отмечу специалиста Черных Анастасию Вячеславовну — делала у неё фототерапию, всё прошло качественно и комфортно. После курса кожа заметно улучшилась, исчезли покраснения.</p>
+        <footer>Валерия · Яндекс.Карты · 2 октября 2025</footer>
       </article>
     </div>
-    <p class="reviews-note">Отзывы приведены как пример оформления раздела — перед публикацией замените их реальными отзывами пациентов.</p>
   </div>
 </section>
 
@@ -827,7 +872,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     <div class="docs-foot">
       <h4>Документы</h4>
       <div class="docs">
-        <a href="#contacts"><div>Лицензии и сертификаты<small>Выписка из реестра лицензий, сертификаты врачей</small></div></a>
+        <a href="#contacts"><div>Лицензии и сертификаты<small>Выписка из реестра лицензий, сертификаты специалистов</small></div></a>
         <a href="#contacts"><div>Правила предоставления медицинских услуг<small>Постановление Правительства РФ № 736, образец договора</small></div></a>
         <a href="#contacts"><div>Политика конфиденциальности<small>Обработка данных на сайте и в клинике</small></div></a>
         <a href="#contacts"><div>Согласие на обработку персональных данных<small>Форма для заполнения на приёме</small></div></a>
@@ -836,7 +881,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     </div>
     <div class="bottom">
       <span>© 2026 Клиника «Центр врачебной косметологии». Имеются противопоказания, необходима консультация специалиста.</span>
-      <span>Демонстрационный макет: адрес, телефоны, имена врачей, цены и отзывы — примеры для наполнения.</span>
+      <span>Демонстрационный макет: адрес, телефоны, имена специалистов, цены и отзывы — примеры для наполнения.</span>
     </div>
   </div>
 </footer>
@@ -893,14 +938,6 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     });
   });
 
-
-  var BOOKING_URL = 'https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D';
-  document.querySelectorAll('[data-open-booking]').forEach(function(b){
-    b.addEventListener('click', function(e){
-      e.preventDefault();
-      window.location.href = BOOKING_URL;
-    });
-  });
 
   var toTop = document.querySelector('.to-top');
   window.addEventListener('scroll', function(){
