@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Центр врачебной косметологии — клиника в Екатеринбурге</title>
 <meta name="description" content="Центр врачебной косметологии в Екатеринбурге: эстетическая и аппаратная косметология, лазерные и инъекционные методики, лечение кожных состояний. Специалисты, оборудование и запись на приём.">
+<link rel="preload" as="image" href="hero.jpg" fetchpriority="high">
 <style>
 :root{
   --bg:#FAF5EC;
@@ -336,7 +337,13 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
 .wide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,38,32,.62),rgba(43,38,32,.12) 55%,rgba(43,38,32,0))}
 @media (max-width:900px){
   .hero{min-height:0;padding-block:clamp(36px,7vw,60px)}
-  .hero::before{background:linear-gradient(180deg,rgba(250,245,236,.94) 0%,rgba(250,245,236,.87) 42%,rgba(250,245,236,.55) 72%,rgba(250,245,236,0) 100%);-webkit-mask-image:none;mask-image:none}
+  .hero::before{background:linear-gradient(180deg,rgba(250,245,236,.90) 0%,rgba(250,245,236,.72) 34%,rgba(250,245,236,.45) 62%,rgba(250,245,236,.14) 88%,rgba(250,245,236,.02) 100%);-webkit-mask-image:none;mask-image:none}
+}
+@media (max-width:640px){
+  .hero-block{background:url("hero.jpg") center top/100% auto no-repeat var(--bg)}
+  .hero{padding-top:calc(66.67vw + 26px);padding-bottom:clamp(36px,7vw,60px)}
+  .hero::before{background:none}
+  .hero-block::after{content:"";position:absolute;left:0;right:0;top:calc(66.67vw - 80px);height:80px;background:linear-gradient(180deg,rgba(250,245,236,0),var(--bg));pointer-events:none}
 }</style>
 </head>
 <body>
@@ -771,7 +778,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       <div>
         <span class="num">Контакты</span>
         <h2>Как нас найти</h2>
-        <p class="lead">Клиника в центре Екатеринбурга, в пяти минутах от метро. Есть парковка для пациентов.</p>
+        <p class="lead">Клиника в центре Екатеринбурга. Есть парковка для пациентов.</p>
       </div>
       <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться</a>
     </div>
@@ -795,7 +802,6 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
           <span>ул. Учителей, 8к3</span>
         </a>
         <div class="foot">
-          <span>5 минут от метро «Площадь 1905 года»</span>
           <a class="btn ghost small" href="https://yandex.ru/maps/org/estetic_clinic/38351094489/?ll=60.633901%2C56.863420&z=16" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>
         </div>
       </div>
