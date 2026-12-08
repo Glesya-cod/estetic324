@@ -344,7 +344,55 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
   .hero{padding-top:calc(66.67vw + 26px);padding-bottom:clamp(36px,7vw,60px)}
   .hero::before{background:none}
   .hero-block::after{content:"";position:absolute;left:0;right:0;top:calc(66.67vw - 80px);height:80px;background:linear-gradient(180deg,rgba(250,245,236,0),var(--bg));pointer-events:none}
-}</style>
+}
+/* --- фото групп услуг --- */
+.svc-top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:center;margin-bottom:24px}
+.svc-photo{margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--edge);border-radius:var(--radius);background:var(--sand)}
+.svc-photo img{width:100%;height:100%;object-fit:cover}
+.svc-top .svc-lead p{max-width:none}
+@media (max-width:760px){.svc-top{grid-template-columns:1fr}.svc-photo{aspect-ratio:3/2}}
+/* --- фото команды --- */
+.spec-card{padding:0;gap:0;overflow:hidden}
+.spec-photo{aspect-ratio:4/5;overflow:hidden;background:var(--sand);border-bottom:1px solid var(--edge)}
+.spec-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .5s ease}
+.spec-card:hover .spec-photo img{transform:scale(1.03)}
+.spec-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+/* --- прайс-лист --- */
+.pr-head{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;font-size:13px;letter-spacing:.05em;color:var(--muted);margin:4px 0 clamp(26px,3.4vw,40px)}
+.pr-head b{font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:.02em}
+.pr-group{margin-top:clamp(32px,4.4vw,52px)}
+.pr-group:first-child{margin-top:0}
+.pr-group>h3{font-size:clamp(1.25rem,2vw,1.6rem);padding-bottom:12px;border-bottom:1px solid var(--gold)}
+.pr-sub{margin-top:24px}
+.pr-sub h4{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 4px}
+.pr-list{border-top:1px solid var(--edge)}
+.pr-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--edge);font-size:15px}
+.pr-row span:first-child{min-width:0}
+.pr-val{font-family:var(--serif);font-size:15.5px;white-space:nowrap}
+.pr-foot{margin-top:44px;padding-top:24px;border-top:1px solid var(--edge);display:flex;flex-wrap:wrap;gap:26px 40px;justify-content:space-between;align-items:flex-start}
+.pr-foot .pr-note{font-size:13.5px;color:var(--muted);max-width:62ch}
+.pr-sign{font-size:13.5px;color:var(--ink-soft);line-height:1.7;border-left:2px solid var(--gold);padding-left:18px;min-width:240px}
+.pr-sign b{display:block;font-family:var(--serif);font-size:15.5px;font-weight:400;color:var(--ink)}
+.pr-sign small{display:block;color:var(--muted);font-size:12.5px}
+
+@media (max-width:640px){
+  .head-actions .btn.small{padding:9px 11px;font-size:12.5px}
+  .cta-extra{display:none}
+  .topbar{font-size:11.5px}
+  .topbar .wrap{min-height:0;padding-block:8px;gap:6px 12px;justify-content:space-between}
+  .topbar .meta{gap:12px}
+  .topbar .meta a{white-space:nowrap}
+}
+/* слоганы: плавная смена без наложения строк */
+.rotator{display:grid;align-items:start;min-height:2.1em}
+.rotator span{position:static;grid-area:1/1;opacity:0;transition:none}
+.rotator span.active{opacity:1}
+.head-actions .btn.small{gap:0}
+.head-actions .btn.small .cta-extra{margin-left:.34em}
+/* --- фото оборудования: рендеры на белом фоне --- */
+.eq-card .eq-photo{background:#fff}
+.eq-card .eq-photo img{object-fit:contain;padding:14px}
+</style>
 </head>
 <body>
 
@@ -355,11 +403,6 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     </div>
     <div class="meta">
       <a href="tel:+79122952345">+7 (912)-295-23-45 </a>
-      <span class="socials">
-        <a href="https://vk.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 17.6c-5.6 0-8.9-3.9-9-10.3h2.9c.1 4.7 2.2 6.7 3.8 7.1V7.3h2.7v4.1c1.6-.2 3.2-1.9 3.8-4.1h2.7c-.4 2.7-2 4.4-3.2 5.1 1.2.6 3 2.1 3.7 5.2h-3c-.5-1.7-1.9-3-3.8-3.2v3.2h-.6z" /></svg>ВКонтакте</a>
-        <a href="https://t.me" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 19 19.1c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.8.4l.3-4.4 8-7.2c.3-.3 0-.5-.5-.2L7.2 12.6l-4.2-1.3c-.9-.3-.9-.9.2-1.3l18.3-7c.8-.3 1.4.2 1.4 1.3z" /></svg>Telegram</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.9.2 2.3.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.3.1 1.2.1 1.7.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.9-.4 2.3-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.3.4-1.2.1-1.7.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.9-.2-2.3-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.3-.1-1.2-.1-1.7-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.9.4-2.3.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.3-.4 1.2-.1 1.7-.1 4.8-.1zm0 1.9c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.2a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm0 1.9a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>Instagram</a>
-      </span>
     </div>
   </div>
 </div>
@@ -373,15 +416,16 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       <ul>
         <li><a href="#about">О клинике</a></li>
         <li><a href="#services">Услуги</a></li>
+        <li><a href="#price">Прайс</a></li>
         <li><a href="#equipment">Оборудование</a></li>
-        <li><a href="#doctors">Специалисты</a></li>
+        <li><a href="#doctors">Команда</a></li>
         <li><a href="#promo">Акции</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
     </nav>
     <div class="head-actions">
       <span class="head-phone">+7 (912)-295-23-45</span>
-      <a class="btn small" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться</a>
+      <a class="btn small" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться<span class="cta-extra">на прием</span></a>
       <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainnav"><span></span></button>
     </div>
   </div>
@@ -405,11 +449,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       <div class="hero-cta">
         <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться на прием</a>
       </div>
-    
-</section>
-
-<section class="wide" aria-label="Клиника и аппараты в работе">
- 
+    </div>
   </div>
 </section>
 </div>
@@ -453,7 +493,10 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
           <span class="plus" aria-hidden="true"></span>
         </button>
         <div class="svc-panel open" id="svc-1">
-          <p>Неинвазивные процедуры для поддержания качества кожи и комфорта. Это системный подход, который объединяет несколько уходовых процедур: они дополняют друг друга, давая более выраженный и устойчивый результат.</p>
+          <div class="svc-top">
+            <figure class="svc-photo"><img src="svc-esthetic.jpg" alt="Эстетическая косметология" loading="lazy" width="683" height="1024"></figure>
+            <div class="svc-lead"><p>Неинвазивные процедуры для поддержания качества кожи и комфорта. Это системный подход, который объединяет несколько уходовых процедур: они дополняют друг друга, давая более выраженный и устойчивый результат.</p></div>
+          </div>
           <div class="svc-detail">
             <h4>Комплексные уходы за лицом и телом</h4>
             <p>Программа подбирается индивидуально под тип кожи, возраст, образ жизни и цели пациента. Воздействие работает синергично: процедуры усиливают и дополняют друг друга. Полезно в любом возрасте и при любых типах кожи.</p>
@@ -487,7 +530,10 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
           <span class="plus" aria-hidden="true"></span>
         </button>
         <div class="svc-panel" id="svc-2">
-          <p>Методы глубокого обновления и коррекции возрастных изменений. Точность аппарата сочетается с бережным отношением к коже.</p>
+          <div class="svc-top">
+            <figure class="svc-photo"><img src="svc-hardware.jpg" alt="Аппаратные и лазерные технологии" loading="lazy" width="683" height="1024"></figure>
+            <div class="svc-lead"><p>Методы глубокого обновления и коррекции возрастных изменений. Точность аппарата сочетается с бережным отношением к коже.</p></div>
+          </div>
           <div class="svc-detail">
             <h4>RF-лифтинг (DUET V)</h4>
             <p>Радиочастотная система для лифтинга. Специалист подбирает протокол после осмотра и консультации.</p>
@@ -529,7 +575,10 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
           <span class="plus" aria-hidden="true"></span>
         </button>
         <div class="svc-panel" id="svc-3">
-          <p>Персонализированное лечение и комплексный подход к кожным состояниям по медицинским протоколам, с контролем динамики.</p>
+          <div class="svc-top">
+            <figure class="svc-photo"><img src="svc-skin.jpg" alt="Лечение кожных состояний" loading="lazy" width="1435" height="957"></figure>
+            <div class="svc-lead"><p>Персонализированное лечение и комплексный подход к кожным состояниям по медицинским протоколам, с контролем динамики.</p></div>
+          </div>
           <div class="svc-detail">
             <h4>Терапия на базе Ellipse Nordlys</h4>
             <p>Многофункциональная платформа для лечения дефектов кожи: интенсивный импульсный свет и фракционный лазер работают с пигментацией, сосудами, рубцами и постакне.</p>
@@ -551,7 +600,10 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
           <span class="plus" aria-hidden="true"></span>
         </button>
         <div class="svc-panel" id="svc-4">
-          <p>Методы точечного воздействия и восстановления ресурсов кожи препаратами с регистрационными удостоверениями.</p>
+          <div class="svc-top">
+            <figure class="svc-photo"><img src="svc-injection.jpg" alt="Инъекционные методики" loading="lazy" width="1024" height="768"></figure>
+            <div class="svc-lead"><p>Методы точечного воздействия и восстановления ресурсов кожи препаратами с регистрационными удостоверениями.</p></div>
+          </div>
           <div class="svc-list4">
             <div><b>Ботулинотерапия</b><span>Коррекция мимических морщин.</span></div>
             <div><b>Биоревитализация</b><span>Глубокое увлажнение гиалуроновой кислотой.</span></div>
@@ -576,58 +628,58 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     </div>
     <div class="eq">
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-duet-v.jpg" alt="DUET V" loading="lazy" width="1400" height="1050"></div>
+        <div class="eq-photo"><img src="img/equipment/duet-v.png" alt="DUET V" loading="lazy" width="1000" height="999"></div>
         <h3>DUET V</h3>
-        <p>RF-система (радиочастотная) для лифтинга.</p>
+        <p>Безоперационная аппаратная методика: уплотняет кожу, улучшает тонус и подтягивает контуры лица и тела. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
         <span class="tag">RF-лифтинг</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-ellisys-sense.jpg" alt="Ellisys Sense" loading="lazy" width="1400" height="1050"></div>
+        <div class="eq-photo"><img src="img/equipment/ellisys-sense.jpg" alt="Ellisys Sense" loading="lazy" width="1236" height="1979"></div>
         <h3>Ellisys Sense</h3>
-        <p>Аппарат фракционного микроигольчатого RF-лифтинга (радиочастотного лифтинга).</p>
-        <span class="tag">Микроигольчатый RF</span>
+        <p>Программируемый фракционный микроигольчатый RF-лифтинг: омоложение кожи без операции через радиочастотное воздействие позолоченными микроиглами, в том числе на периорбитальную зону. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
+        <span class="tag">Микроигольчатый RF-лифтинг</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-endymed.jpg" alt="ENDYMED" loading="lazy" width="1400" height="1050"></div>
+        <div class="eq-photo"><img src="img/equipment/endymed.png" alt="ENDYMED" loading="lazy" width="768" height="1359"></div>
         <h3>ENDYMED</h3>
-        <p>Аппаратная платформа для аппаратной косметологии.</p>
-        <span class="tag">Аппаратная косметология</span>
+        <p>Сочетает инвазивную (с микроиглами) и неинвазивную (без проколов) радиочастотную методики глубокого, контролируемого и равномерного прогрева дермы. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
+        <span class="tag">Микроигольчатый RF-лифтинг</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-nordlys.jpg" alt="Nordlys" loading="lazy" width="1400" height="1050"></div>
+        <div class="eq-photo"><img src="img/equipment/nordlys.webp" alt="Nordlys" loading="lazy" width="1000" height="1000"></div>
         <h3>Nordlys</h3>
-        <p>Многофункциональная косметологическая платформа с технологией селективного фототермолиза.</p>
-        <span class="tag">IPL / фототермолиз</span>
+        <p>Многофункциональная косметологическая платформа с технологией селективного фототермолиза. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
+        <span class="tag">Фототерапия</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-primelase.jpg" alt="COCOON MEDICAL PRIMELASE" loading="lazy" width="1400" height="1050"></div>
+        <div class="eq-photo"><img src="img/equipment/primelase.webp" alt="COCOON MEDICAL PRIMELASE" loading="lazy" width="470" height="800"></div>
         <h3>COCOON MEDICAL PRIMELASE</h3>
-        <p>Медицинский диодный лазер для лазерного омоложения, шлифовки, удаления рубцов, шрамов и пигментных пятен, лечения постакне.</p>
+        <p>Для широкого спектра дерматологических и эстетических процедур, прежде всего для лазерной эпиляции, а также для лечения сосудистых и пигментных поражений, акне и омоложения. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
         <span class="tag">Диодный лазер</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-ulthera.jpg" alt="Ulthera System" loading="lazy" width="1400" height="1050"></div>
+        <div class="eq-photo"><img src="img/equipment/ulthera.jpg" alt="Ulthera System" loading="lazy" width="825" height="786"></div>
         <h3>Ulthera System</h3>
-        <p>Технология микросфокусированного ультразвука, которая позволяет добиться выраженного лифтинг-эффекта без операции.</p>
+        <p>Аппаратная процедура, которая подтягивает кожу и корректирует контуры лица, а в некоторых случаях и тела, без хирургического вмешательства. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
         <span class="tag">SMAS-лифтинг</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-motus.jpg" alt="Александритовый лазер Motus" loading="lazy" width="1400" height="1050"></div>
-        <h3>Александритовый лазер Motus</h3>
-        <p>Технология Moveo «в движении» для комфортной лазерной эпиляции без анестезии.</p>
+        <div class="eq-photo"><img src="img/equipment/motus.png" alt="DEKA Motus AX Moveo" loading="lazy" width="1000" height="1000"></div>
+        <h3>DEKA Motus AX Moveo</h3>
+        <p>Для широкого спектра дерматологических и эстетических процедур, прежде всего для лазерной эпиляции. Технология Moveo «в движении» делает процедуру комфортной. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
         <span class="tag">Александритовый лазер</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-hydrafacial.jpg" alt="HydraFacial" loading="lazy" width="1400" height="1050"></div>
+        <div class="eq-photo"><img src="img/equipment/hydrafacial.png" alt="HydraFacial" loading="lazy" width="541" height="818"></div>
         <h3>HydraFacial</h3>
-        <p>Система механического очищения, вакуумного воздействия и доставки активных веществ в кожу.</p>
-        <span class="tag">Очищение и гидратация</span>
+        <p>Аппарат для дерматологии и косметологии: объединяет механическое очищение, вакуумное воздействие и доставку активных веществ в кожу. Необходима консультация — чтобы специалист оценил состояние кожи, исключил противопоказания и составил безопасный план.</p>
+        <span class="tag">Эстетическая косметология</span>
       </article>
       <article class="eq-card">
-        <div class="eq-photo"><img src="eq-eve-lab.jpg" alt="Eve Lab" loading="lazy" width="1400" height="1050"></div>
-        <h3>Eve Lab</h3>
-        <p>3D-сканирование лица за 25 секунд с ИИ-анализом для безупречной диагностики, персональных планов лечения и видимых результатов.</p>
-        <span class="tag">3D-диагностика</span>
+        <div class="eq-photo"><img src="img/equipment/eve-lab.jpg" alt="Eve Lab" loading="lazy" width="570" height="380"></div>
+        <h3>Eve Lab 3D-сканирование</h3>
+        <p>3D-сканирование лица с ИИ-анализом для безупречной диагностики, персонализированных планов лечения и видимых результатов.</p>
+        <span class="tag">ИИ-технологии</span>
       </article>
     </div>
   </div>
@@ -637,44 +689,60 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="num">Наша команда</span>
-        <h2>Специалисты, к которым<br>возвращаются</h2>
+        <span class="num">Команда клиники</span>
+        <h2>Наша команда</h2>
         <p class="lead">У каждого специалиста — своё направление и своё расписание. На консультацию можно записаться к конкретному специалисту.</p>
       </div>
       <a class="btn ghost" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться к специалисту</a>
     </div>
     <div class="spec">
       <article class="spec-card">
-        <span class="mono" aria-hidden="true">АВ</span>
-        <h3>Анна Верещагина</h3>
-        <p class="role">Главный специалист, дерматовенеролог, косметолог</p>
-        <span class="exp">Стаж 16 лет</span>
-        <div class="chips"><span>Инъекционная косметология</span><span>Контурная пластика</span><span>Лазерные методики</span></div>
-        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        <div class="spec-photo"><img src="team-kozlovskaya.jpg" alt="Козловская Светлана Михайловна — Главный врач" loading="lazy" width="1707" height="2560"></div>
+        <div class="spec-body">
+          <h3>Козловская Светлана Михайловна</h3>
+          <p class="role">Главный врач</p>
+          <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        </div>
       </article>
       <article class="spec-card">
-        <span class="mono" aria-hidden="true">МС</span>
-        <h3>Марина Соколова</h3>
-        <p class="role">Специалист-косметолог, дерматолог</p>
-        <span class="exp">Стаж 11 лет</span>
-        <div class="chips"><span>Аппаратная косметология</span><span>RF-лифтинг</span><span>IPL-терапия</span></div>
-        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        <div class="spec-photo"><img src="team-makarova.jpg" alt="Макарова Татьяна Сергеевна — Врач-косметолог" loading="lazy" width="1189" height="801"></div>
+        <div class="spec-body">
+          <h3>Макарова Татьяна Сергеевна</h3>
+          <p class="role">Врач-косметолог</p>
+          <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        </div>
       </article>
       <article class="spec-card">
-        <span class="mono" aria-hidden="true">ЕК</span>
-        <h3>Елена Ким</h3>
-        <p class="role">Специалист-косметолог</p>
-        <span class="exp">Стаж 9 лет</span>
-        <div class="chips"><span>Пилинги</span><span>Уходовые программы</span><span>Лечение акне</span></div>
-        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        <div class="spec-photo"><img src="team-melikishvili.jpg" alt="Меликишвили Анна Владиславовна — Врач-дерматолог, косметолог" loading="lazy" width="1056" height="1600"></div>
+        <div class="spec-body">
+          <h3>Меликишвили Анна Владиславовна</h3>
+          <p class="role">Врач-дерматолог, косметолог</p>
+          <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        </div>
       </article>
       <article class="spec-card">
-        <span class="mono" aria-hidden="true">ОД</span>
-        <h3>Ольга Дёмина</h3>
-        <p class="role">Специалист-дерматовенеролог</p>
-        <span class="exp">Стаж 13 лет</span>
-        <div class="chips"><span>Лазерная эпиляция</span><span>Удаление новообразований</span><span>Дерматоскопия</span></div>
-        <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        <div class="spec-photo"><img src="team-tulyaberdina.jpg" alt="Туляубердина Елена Рафкатовна — Врач-косметолог" loading="lazy" width="638" height="957"></div>
+        <div class="spec-body">
+          <h3>Туляубердина Елена Рафкатовна</h3>
+          <p class="role">Врач-косметолог</p>
+          <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        </div>
+      </article>
+      <article class="spec-card">
+        <div class="spec-photo"><img src="team-chernova.jpg" alt="Черных Анастасия Вячеславовна — Врач-дерматолог, косметолог" loading="lazy" width="1707" height="2560"></div>
+        <div class="spec-body">
+          <h3>Черных Анастасия Вячеславовна</h3>
+          <p class="role">Врач-дерматолог, косметолог</p>
+          <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        </div>
+      </article>
+      <article class="spec-card">
+        <div class="spec-photo"><img src="team-dmitrieva.jpg" alt="Дмитриева Виктория Дмитриевна — Косметолог-эстетист" loading="lazy" width="1074" height="1600"></div>
+        <div class="spec-body">
+          <h3>Дмитриева Виктория Дмитриевна</h3>
+          <p class="role">Косметолог-эстетист</p>
+          <a class="book" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Расписание и запись</a>
+        </div>
       </article>
     </div>
   </div>
@@ -719,54 +787,384 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
   </div>
 </section>
 
-<section id="services-list" class="alt">
+<section id="price" class="alt">
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="num">Список услуг</span>
-        <h2>Список услуг</h2>
-        <p class="lead">Короткий перечень без описаний: направления, методики и длительность. Стоимость и состав курса подтверждает администратор при записи.</p>
+        <span class="num">Стоимость услуг</span>
+        <h2>Прайс-лист</h2>
+        <p class="lead">Полный перечень услуг и стоимость на 8 декабря 2026 года. Итоговый план и цену специалист подтверждает на консультации.</p>
       </div>
-      <a class="btn ghost" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться</a>
+      <a class="btn ghost" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться на прием</a>
     </div>
-    <div class="svc-index">
-      <div>
+    <div class="pr-head"><b>Центр врачебной косметологии</b><span>Екатеринбург, ул. Учителей, 8к3</span><span>8 декабря 2026 г.</span></div>
+    <div class="pr">
+      <div class="pr-group">
+        <h3>Консультация</h3>
+        <div class="pr-sub">
+          <h4>Приём специалиста</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Первичная консультация косметолога</span><span class="pr-val">5 000 ₽</span></div>
+            <div class="pr-row"><span>Прием врача-косметолога (Расширенная консультация)</span><span class="pr-val">3 000 ₽</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pr-group">
         <h3>Эстетическая косметология</h3>
-        <ul>
-          <li><span>Комплексные уходы за лицом и телом</span><span>по плану</span></li>
-          <li><span>Неинвазивная карбокситерапия</span><span>по плану</span></li>
-          <li><span>HydraFacial</span><span>по плану</span></li>
-        </ul>
+        <div class="pr-sub">
+          <h4>Чистки Holy Land</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Удаление милиума, 1 ед</span><span class="pr-val">250 ₽</span></div>
+            <div class="pr-row"><span>Атравматичная чистка Holy Land (выполняет врач-косметолог)</span><span class="pr-val">5 699 ₽</span></div>
+            <div class="pr-row"><span>Атравматичная чистка Holy Land</span><span class="pr-val">4 050 ₽</span></div>
+            <div class="pr-row"><span>Атравматичная чистка Holy Land+УЗ</span><span class="pr-val">4 299 ₽</span></div>
+            <div class="pr-row"><span>Атравматичная чистка Holy Land+УЗ (выполняет врач-косметолог)</span><span class="pr-val">5 990 ₽</span></div>
+            <div class="pr-row"><span>Комбинированная чистка (уз+механическая) Holy Land</span><span class="pr-val">5 599 ₽</span></div>
+            <div class="pr-row"><span>Комбинированная чистка (уз+механическая) Holy Land (выполняет врач-косметолог)</span><span class="pr-val">7 500 ₽</span></div>
+            <div class="pr-row"><span>Комбинированная чистка лица Holy land</span><span class="pr-val">5 600 ₽</span></div>
+            <div class="pr-row"><span>Комбинированная чистка спины Holy Land (выполняет врач-косметолог)</span><span class="pr-val">7 500 ₽</span></div>
+            <div class="pr-row"><span>Механическая чистка Holy Land</span><span class="pr-val">4 790 ₽</span></div>
+            <div class="pr-row"><span>Механическая чистка Holy Land (выполняет врач-косметолог)</span><span class="pr-val">6 790 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Аппаратная чистка HydraFacial</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Дополнительная услуга, ручная чистка лица</span><span class="pr-val">3 499 ₽</span></div>
+            <div class="pr-row"><span>Базовая программа HydraFacial (ХайдраФэшл)</span><span class="pr-val">7 990 ₽</span></div>
+            <div class="pr-row"><span>Программа "Глубокое очищение и увлажнение" (пилинг 7,5%) HydraFacial (ХайдраФэшл)</span><span class="pr-val">8 990 ₽</span></div>
+            <div class="pr-row"><span>HydraFacial программа для лица, шеи, декольте</span><span class="pr-val">10 600 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Пилинги</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>PRX-T33 пилинг терапия 1 мл</span><span class="pr-val">6 440 ₽</span></div>
+            <div class="pr-row"><span>PRX-T33 пилинг терапия 2 мл Лицо+Шея</span><span class="pr-val">9 790 ₽</span></div>
+            <div class="pr-row"><span>Пилинг AZELAC</span><span class="pr-val">5 199 ₽</span></div>
+            <div class="pr-row"><span>Пилинг AZELAC спина</span><span class="pr-val">7 500 ₽</span></div>
+            <div class="pr-row"><span>Пилинг BioRePeel кислотный 1 мл</span><span class="pr-val">5 990 ₽</span></div>
+            <div class="pr-row"><span>Пилинг BioRePeel кислотный 2 мл</span><span class="pr-val">8 990 ₽</span></div>
+            <div class="pr-row"><span>Пилинг ДЖЕСНЕРА</span><span class="pr-val">3 890 ₽</span></div>
+            <div class="pr-row"><span>Пилинг МИНДАЛЬНЫЙ</span><span class="pr-val">3 350 ₽</span></div>
+            <div class="pr-row"><span>Пилинг РЕТИНОЕВЫЙ (Желтый)</span><span class="pr-val">5 990 ₽</span></div>
+            <div class="pr-row"><span>Пилинг САЛИЦИЛОВЫЙ</span><span class="pr-val">3 450 ₽</span></div>
+            <div class="pr-row"><span>Пилинг Феруловый пилинг</span><span class="pr-val">3 450 ₽</span></div>
+          </div>
+        </div>
       </div>
-      <div>
-        <h3>Аппаратные и лазерные технологии</h3>
-        <ul>
-          <li><span>RF-лифтинг (DUET V)</span><span>по плану</span></li>
-          <li><span>Фототерапия (Ellipse Nordlys)</span><span>по плану</span></li>
-          <li><span>Лазерное омоложение и шлифовка</span><span>по плану</span></li>
-          <li><span>Удаление рубцов, шрамов и пигмента</span><span>по плану</span></li>
-          <li><span>Ультразвуковой SMAS-лифтинг</span><span>по плану</span></li>
-          <li><span>Лазерная эпиляция (Motus)</span><span>по плану</span></li>
-        </ul>
+      <div class="pr-group">
+        <h3>Аппаратные технологии</h3>
+        <div class="pr-sub">
+          <h4>Микроигольчатый RF-лифтинг Ellisys Sense</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо (Насадка 25)</span><span class="pr-val">29 900 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо (Насадка 36)</span><span class="pr-val">29 900 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо (Насадка 49)</span><span class="pr-val">29 900 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг верхние и нижние веки + височная область, лоб (насадка 25)</span><span class="pr-val">27 590 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг верхние и нижние веки + височная область, лоб (насадка 36)</span><span class="pr-val">27 590 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг верхние и нижние веки + височная область, лоб (насадка 49)</span><span class="pr-val">27 590 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг верхние и нижние веки (насадка 25)</span><span class="pr-val">22 990 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг верхние и нижние веки (насадка 36)</span><span class="pr-val">29 990 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо (25 насадка) + Экзосомы</span><span class="pr-val">63 299 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо (36 насадка) + Экзосомы</span><span class="pr-val">63 299 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо (49 насадка) + Экзосомы</span><span class="pr-val">63 299 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо, шея (Насадка 25)</span><span class="pr-val">34 499 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо, шея (Насадка 36)</span><span class="pr-val">34 499 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо, шея (Насадка 49)</span><span class="pr-val">34 499 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо, шея, декольте (Насадка 25)</span><span class="pr-val">40 240 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо, шея, декольте (Насадка 36)</span><span class="pr-val">40 240 ₽</span></div>
+            <div class="pr-row"><span>ELLISYS SENSE Микроигольчатый RF лифтинг лицо, шея, декольте (Насадка 49)</span><span class="pr-val">40 240 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>RF-лифтинг DUET V</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>QUATTRO - лифтинг лица (3 насадки 1 из них ротовая:) лицо</span><span class="pr-val">52 900 ₽</span></div>
+            <div class="pr-row"><span>Объемный РФ лифтинг (2 насадки:) лицо</span><span class="pr-val">35 690 ₽</span></div>
+            <div class="pr-row"><span>Объемный РФ лифтинг (2 насадки:) средняя и нижняя треть + подбородочная область</span><span class="pr-val">29 990 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>SMAS-лифтинг Ulthera</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Ulthera (Альтера). 1 линия (до 500 линий)</span><span class="pr-val">250 ₽</span></div>
+            <div class="pr-row"><span>Ulthera (Альтера). 1 линия (от 500 линий)</span><span class="pr-val">240 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Фототерапия и фотоомоложение IPL</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>IPL-омоложение – декольте</span><span class="pr-val">8 650 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – лица</span><span class="pr-val">10 990 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – лицо+декольте</span><span class="pr-val">14 390 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – лицо+шея</span><span class="pr-val">13 800 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – лицо+шея+декольте</span><span class="pr-val">17 700 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – минимальная зона (2х2)</span><span class="pr-val">3 450 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – подбородок</span><span class="pr-val">3 990 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – шея</span><span class="pr-val">5 990 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение – щечно-скуловая зона</span><span class="pr-val">7 990 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение –кисти рук</span><span class="pr-val">7 350 ₽</span></div>
+            <div class="pr-row"><span>IPL-омоложение, единичная вспышка</span><span class="pr-val">1 950 ₽</span></div>
+            <div class="pr-row"><span>Удаление винных пятен до 100 кв.см</span><span class="pr-val">14 300 ₽</span></div>
+            <div class="pr-row"><span>Удаление винных пятен до 10кв.см</span><span class="pr-val">6 590 ₽</span></div>
+            <div class="pr-row"><span>Удаление винных пятен до 2 кв.см</span><span class="pr-val">2 890 ₽</span></div>
+            <div class="pr-row"><span>Удаление винных пятен до 20 кв.см</span><span class="pr-val">11 150 ₽</span></div>
+            <div class="pr-row"><span>Удаление винных пятен до 4 кв.см</span><span class="pr-val">3 590 ₽</span></div>
+            <div class="pr-row"><span>Удаление винных пятен до 8 кв.см</span><span class="pr-val">5 300 ₽</span></div>
+          </div>
+        </div>
       </div>
-      <div>
-        <h3>Лечение кожных состояний</h3>
-        <ul>
-          <li><span>Лечение акне и постакне</span><span>по плану</span></li>
-          <li><span>Розацеа и сосуды</span><span>по плану</span></li>
-          <li><span>Рубцы и пигментация</span><span>по плану</span></li>
-        </ul>
+      <div class="pr-group">
+        <h3>Лазерные технологии</h3>
+        <div class="pr-sub">
+          <h4>Фракционное омоложение</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Фракционное омоложение губ</span><span class="pr-val">4 050 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – верхние веки</span><span class="pr-val">4 050 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – верхние и нижние веки</span><span class="pr-val">4 600 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – грудь</span><span class="pr-val">16 100 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – декольте</span><span class="pr-val">6 900 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – живот</span><span class="pr-val">11 500 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – кисти рук</span><span class="pr-val">6 350 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – колени</span><span class="pr-val">7 499 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – лицо</span><span class="pr-val">12 650 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – лицо и шея</span><span class="pr-val">16 100 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – лицо, шея, декольте</span><span class="pr-val">19 550 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – лоб</span><span class="pr-val">3 450 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – локти</span><span class="pr-val">4 600 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – нижние веки</span><span class="pr-val">2 900 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – нос</span><span class="pr-val">2 900 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – носогубный треугольник</span><span class="pr-val">4 050 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – плечо</span><span class="pr-val">9 200 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – предплечье</span><span class="pr-val">9 200 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – шея</span><span class="pr-val">6 350 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – шлифовка кожи площадь до 1 кв.см</span><span class="pr-val">1 380 ₽</span></div>
+            <div class="pr-row"><span>Фракционное омоложение кожи – щечно-скуловая</span><span class="pr-val">6 900 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Лазерная эпиляция · диодный лазер, женщины</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Комплекс бикини+голени</span><span class="pr-val">2 590 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини+ноги полностью</span><span class="pr-val">4 990 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини+ноги полностью+подмышки</span><span class="pr-val">5 190 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини+ноги+подмышки+живот+верхняя губа+подбородок+руки</span><span class="pr-val">5 790 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини+подмышки</span><span class="pr-val">2 090 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини+подмышки+голени</span><span class="pr-val">3 190 ₽</span></div>
+            <div class="pr-row"><span>Комплекс ноги полностью+подмышки</span><span class="pr-val">4 990 ₽</span></div>
+            <div class="pr-row"><span>Комплекс ноги+подмышки+живот+верхняя губа+подбородок+руки</span><span class="pr-val">5 690 ₽</span></div>
+            <div class="pr-row"><span>Комплекс подмышки+голени</span><span class="pr-val">3 090 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция ареолы</span><span class="pr-val">600 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция бикини классическое</span><span class="pr-val">2 500 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция бикини тотальное</span><span class="pr-val">3 500 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция верхняя губа</span><span class="pr-val">800 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция голени</span><span class="pr-val">2 500 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция грудь</span><span class="pr-val">1 500 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция живот полностью</span><span class="pr-val">2 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция живот (дорожка)</span><span class="pr-val">800 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция лицо полностью</span><span class="pr-val">2 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция области бакендарнов</span><span class="pr-val">900 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция области бедер</span><span class="pr-val">3 100 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция подбородок</span><span class="pr-val">1 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция подмышки</span><span class="pr-val">2 200 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция поясница</span><span class="pr-val">2 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция предплечья</span><span class="pr-val">3 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция спина</span><span class="pr-val">2 500 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Лазерная эпиляция · александритовый лазер, женщины</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Эпиляция бикини классическое</span><span class="pr-val">2 699 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция бикини тотальное</span><span class="pr-val">3 999 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини + ноги полностью + подмышки</span><span class="pr-val">8 999 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини + подмышки + голени</span><span class="pr-val">7 099 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини + руки (до локтя) + подмышки</span><span class="pr-val">7 099 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини + руки полностью + подмышки</span><span class="pr-val">8 699 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини +подмышки</span><span class="pr-val">4 099 ₽</span></div>
+            <div class="pr-row"><span>Комплекс бикини+голени</span><span class="pr-val">5 899 ₽</span></div>
+            <div class="pr-row"><span>Комплекс голени + подмышки</span><span class="pr-val">6 199 ₽</span></div>
+            <div class="pr-row"><span>Комплекс руки (до локтя) + подмышки</span><span class="pr-val">4 199 ₽</span></div>
+            <div class="pr-row"><span>Комплекс руки полностью + подмышки</span><span class="pr-val">5 799 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция бикини+ноги полностью</span><span class="pr-val">8 499 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция подмышки+ноги полностью</span><span class="pr-val">7 899 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция лицо 3 зоны</span><span class="pr-val">2 390 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция лицо полностью (щеки, лоб, подбородок, верхняя губа)</span><span class="pr-val">3 390 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция шея/верхняя губа/подбородок/бакенбарды/межбровье (одна зона)</span><span class="pr-val">1 090 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция щеки/лоб/шейная зона (одна из зон на выбор)</span><span class="pr-val">1 390 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция бедра</span><span class="pr-val">3 990 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция внутренняя поверхность бедра</span><span class="pr-val">2 590 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция голени</span><span class="pr-val">3 890 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция межъягодичка</span><span class="pr-val">1 999 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция ноги полностью</span><span class="pr-val">7 100 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция ягодиц</span><span class="pr-val">3 390 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция кисти и фаланги</span><span class="pr-val">1 790 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция рук до/после локтя (1 зона)</span><span class="pr-val">2 390 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция руки полностью</span><span class="pr-val">4 290 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция ареолы</span><span class="pr-val">1 190 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция грудь полностью</span><span class="pr-val">2 590 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция живот линия</span><span class="pr-val">1 390 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция плечи</span><span class="pr-val">2 590 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция подмышки</span><span class="pr-val">2 590 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция поясница</span><span class="pr-val">2 690 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция спина полностью</span><span class="pr-val">4 590 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Лазерная эпиляция · александритовый лазер, мужчины</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Эпиляция тело выше пояса (грудь+живот+руки+шея+лицо+подмышки+спина)</span><span class="pr-val">13 290 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция тело ниже пояса (бикини+ноги+ягодицы+межъягодичка)</span><span class="pr-val">10 990 ₽</span></div>
+            <div class="pr-row"><span>бикини тотальное</span><span class="pr-val">5 600 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция бедра</span><span class="pr-val">6 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция бикини классическое</span><span class="pr-val">4 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция верхняя губа/ подбородок/ бакенбарды/ щеки/ лоб/ межбровка</span><span class="pr-val">1 800 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция голени</span><span class="pr-val">5 200 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция грудь</span><span class="pr-val">3 800 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция живот полностью</span><span class="pr-val">4 200 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция кисти</span><span class="pr-val">2 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция линия бороды</span><span class="pr-val">2 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция лицо</span><span class="pr-val">5 900 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция ноги полностью</span><span class="pr-val">8 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция плечи</span><span class="pr-val">4 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция подмышки</span><span class="pr-val">2 590 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция поясничная область</span><span class="pr-val">4 100 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция предплечье</span><span class="pr-val">6 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция руки</span><span class="pr-val">7 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция спина</span><span class="pr-val">7 000 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция фаланги пальцев</span><span class="pr-val">1 600 ₽</span></div>
+            <div class="pr-row"><span>Эпиляция шея передняя/ задняя поверхность</span><span class="pr-val">2 500 ₽</span></div>
+          </div>
+        </div>
       </div>
-      <div>
+      <div class="pr-group">
         <h3>Инъекционные методики</h3>
-        <ul>
-          <li><span>Ботулинотерапия</span><span>по плану</span></li>
-          <li><span>Биоревитализация</span><span>по плану</span></li>
-          <li><span>Мезотерапия</span><span>по плану</span></li>
-          <li><span>Плазмотерапия</span><span>по плану</span></li>
-          <li><span>Коллагенотерапия</span><span>по плану</span></li>
-          <li><span>Контурная пластика</span><span>по плану</span></li>
-        </ul>
+        <div class="pr-sub">
+          <h4>Биоревитализация Bellarti</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Биоревитализация препаратом Bellarti Hydrate 1 мл</span><span class="pr-val">9 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Bellarti Plus 1 мл</span><span class="pr-val">10 000 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Bellarti Plus 2 мл</span><span class="pr-val">18 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Bellarti Vita 2 мл</span><span class="pr-val">16 000 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Bellarti Vita Plus 2 мл</span><span class="pr-val">17 000 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Bellatri Plus 2 мл</span><span class="pr-val">15 500 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Биоревитализация области глаз</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Биоревитализация глаз REVIeye (1 мл)</span><span class="pr-val">16 100 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация глаз препаратом Mesoeye (Мезоай) C71, 1 мл</span><span class="pr-val">18 990 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Биоревитализация лица, шеи и декольте</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Биоревитализация препаратом Mastelli PLINEST</span><span class="pr-val">21 190 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом IALEST (Иалест) 2,0 ml</span><span class="pr-val">15 500 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Revi Silk (Реви Силк)1 мл</span><span class="pr-val">16 590 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Revi Strong (Реви Стронг)1 мл</span><span class="pr-val">17 790 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Stylage HydroMax (Стилаж гидромакс)</span><span class="pr-val">17 290 ₽</span></div>
+            <div class="pr-row"><span>Мезотерапия препаратом CURACEN (Курасен) 2 мл</span><span class="pr-val">10 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Revi Strong (Реви Стронг)2 мл</span><span class="pr-val">21 290 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Mastelli PLINEST FAST</span><span class="pr-val">21 290 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Mesosculpt C71, (Мезоскульпт С71)1 мл</span><span class="pr-val">18 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Meso-Wharton (Мезовартон) 1,5 мл</span><span class="pr-val">20 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Meso-Xanthin (Мезоксантин) 1,5 мл</span><span class="pr-val">20 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Revi Silk (Реви Силк)2 мл</span><span class="pr-val">21 890 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Revi Style (Реви Стайл) 1 мл</span><span class="pr-val">13 790 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Revi Style (Реви Стайл) 2 мл</span><span class="pr-val">20 150 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Биоревитализация и биорепарация</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Биоревитализация Novacutan (Новакутан) Bio Pro 2 мл</span><span class="pr-val">19 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация Novacutan (Новакутан) Ybio 2 мл</span><span class="pr-val">21 500 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация Novacutan Sbio (Новакутан Сбио) 2 ml</span><span class="pr-val">21 500 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация Profhilo (Профайло) 2 мл</span><span class="pr-val">22 700 ₽</span></div>
+            <div class="pr-row"><span>Jalupro обогащенный, 2,5 мл (шприц) (Ялупро)</span><span class="pr-val">17 290 ₽</span></div>
+            <div class="pr-row"><span>Jalupro, 3 мл (Ялупро)</span><span class="pr-val">13 290 ₽</span></div>
+            <div class="pr-row"><span>Nithya 4 ml (Нития)</span><span class="pr-val">25 890 ₽</span></div>
+            <div class="pr-row"><span>Коллост 15%, 1,5 мл</span><span class="pr-val">20 190 ₽</span></div>
+            <div class="pr-row"><span>Коллост 7%, 0,5 мл</span><span class="pr-val">8 790 ₽</span></div>
+            <div class="pr-row"><span>Коллост 7%, 1,5 мл</span><span class="pr-val">16 000 ₽</span></div>
+            <div class="pr-row"><span>Коллост микро (Collost Micro) 5 ml</span><span class="pr-val">23 590 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Ботулинотерапия</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Ботулинотерапия препаратом Диспорт, 1 единица</span><span class="pr-val">160 ₽</span></div>
+            <div class="pr-row"><span>Ботулинотерапия препаратом Ксеомин, 1 единица</span><span class="pr-val">380 ₽</span></div>
+            <div class="pr-row"><span>Ботулинотерапия препаратом Миотокс, 1 единица</span><span class="pr-val">380 ₽</span></div>
+            <div class="pr-row"><span>Ботулинотерапия препаратом Релатокс, 1 единица</span><span class="pr-val">380 ₽</span></div>
+            <div class="pr-row"><span>Дни ботулинотерапии — ДИСПОРТ, 1 единица</span><span class="pr-val">129 ₽</span></div>
+            <div class="pr-row"><span>Дни ботулинотерапии — Ксеомин, 1 единица</span><span class="pr-val">329 ₽</span></div>
+            <div class="pr-row"><span>Дни ботулинотерапии — Миотокс, 1 единица</span><span class="pr-val">329 ₽</span></div>
+            <div class="pr-row"><span>Дни ботулинотерапии — Релатокс, 1 единица</span><span class="pr-val">329 ₽</span></div>
+            <div class="pr-row"><span>Лечение гипергидроза препаратом Диспорт 1 зона (парная)</span><span class="pr-val">29 000 ₽</span></div>
+            <div class="pr-row"><span>Лечение гипергидроза препаратом Миотокс - 1 зона (парная)</span><span class="pr-val">29 000 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Контурная пластика</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Биоревитализация препаратом Belotero Hydro (белотеро гидро) 1 мл</span><span class="pr-val">16 990 ₽</span></div>
+            <div class="pr-row"><span>Биоревитализация препаратом Belotero Revive (белотеро ревайв) 1 мл</span><span class="pr-val">17 990 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Balance (белотеро баланс) с лидокаином, 1 мл</span><span class="pr-val">23 990 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Balance (белотеро баланс), 1 мл</span><span class="pr-val">23 990 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Intense (белотеро интенс) с лидокаином, 1 мл</span><span class="pr-val">23 590 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Intense,(Белотеро интенс) 1 мл</span><span class="pr-val">23 590 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Lips Contour (Белотеро липс контур)</span><span class="pr-val">20 290 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Lips Shape (Белотеро Липс шейп)0,6мл</span><span class="pr-val">21 590 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Soft (белотеро софт) С лидокаином, 1 мл</span><span class="pr-val">22 990 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Soft, (Белотеро Софт)1 мл</span><span class="pr-val">22 990 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Volume с лидокаином ,(белотеро вольюм) 1 мл</span><span class="pr-val">25 300 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Belotero Volume,(Белотеро вольюм) 1 мл</span><span class="pr-val">24 790 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Radiesse («Радиесс») с лидокаином, 1,5 мл</span><span class="pr-val">31 690 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Radiesse («Радиесс»), 1,5 мл</span><span class="pr-val">31 690 ₽</span></div>
+            <div class="pr-row"><span>Контурная пластика препаратом Radiesse, 3 мл</span><span class="pr-val">56 990 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Коррекция губ</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Stylage Lips с лидокаином 1 ml</span><span class="pr-val">22 400 ₽</span></div>
+            <div class="pr-row"><span>Stylage M с лидокаином, 1 мл</span><span class="pr-val">23 000 ₽</span></div>
+            <div class="pr-row"><span>Stylage M, 1мл</span><span class="pr-val">22 400 ₽</span></div>
+            <div class="pr-row"><span>Stylage S 0,8 ml</span><span class="pr-val">19 550 ₽</span></div>
+            <div class="pr-row"><span>Stylage S с лидокаином 0,8 ml</span><span class="pr-val">20 190 ₽</span></div>
+            <div class="pr-row"><span>Дополнительно к процедуре Канюля 25Gx38mm 1 шт</span><span class="pr-val">1 200 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Мезотерапия волосистой части головы</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Мезотерапия препаратом Hair X (Хейр Икс) (волосистая часть) 1,3 мл</span><span class="pr-val">4 500 ₽</span></div>
+            <div class="pr-row"><span>Мезотерапия препаратом Pluryal Mesoline Hair (волосистая часть), 2 мл</span><span class="pr-val">3 300 ₽</span></div>
+          </div>
+        </div>
+        <div class="pr-sub">
+          <h4>Плазмотерапия</h4>
+          <div class="pr-list">
+            <div class="pr-row"><span>Миоплазма (лицо)</span><span class="pr-val">8 650 ₽</span></div>
+            <div class="pr-row"><span>Миоплазма (лицо, шея)</span><span class="pr-val">14 990 ₽</span></div>
+            <div class="pr-row"><span>Плазмалифтинг (глаза)</span><span class="pr-val">4 490 ₽</span></div>
+            <div class="pr-row"><span>Плазмалифтинг (лицо)</span><span class="pr-val">7 000 ₽</span></div>
+            <div class="pr-row"><span>Плазмалифтинг (лицо, шея)</span><span class="pr-val">7 590 ₽</span></div>
+            <div class="pr-row"><span>Плазмалифтинг (Лицо, шея, декольте)</span><span class="pr-val">8 299 ₽</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pr-foot">
+      <p class="pr-note">Не является публичной офертой.</p>
+      <div class="pr-sign">
+        <span>Прайс-лист утверждён</span>
+        <b>Центр врачебной косметологии</b>
+        <small>г. Екатеринбург, ул. Учителей, 8к3 · 8 декабря 2026 г.</small>
       </div>
     </div>
   </div>
@@ -780,21 +1178,14 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <h2>Как нас найти</h2>
         <p class="lead">Клиника в центре Екатеринбурга. Есть парковка для пациентов.</p>
       </div>
-      <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться</a>
+      <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Записаться на прием</a>
     </div>
     <div class="contact-grid">
       <div class="info">
         <dl>
           <dt>Адрес</dt><dd>г. Екатеринбург, ул. Учителей, 8к3 </dd>
           <dt>Телефон</dt><dd><a href="tel:+79122952345">+7 (912)-295-23-45 </a></dd>
-          <dt>E-mail</dt><dd><a href="mailto:info@example.ru">info@example.ru</a></dd>
-          <dt>Соцсети</dt><dd><a href="https://vk.com" target="_blank" rel="noopener">ВКонтакте</a> · <a href="https://t.me" target="_blank" rel="noopener">Telegram</a> · <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></dd>
         </dl>
-        <div class="req">
-          ООО «Центр врачебной косметологии» · ИНН 0000000000 · ОГРН 0000000000000<br>
-          Юридический адрес: г. Екатеринбург, ул. Учителей, 8к3<br>
-          Лицензия на осуществление медицинской деятельности № ЛО-00-00-000000 от 01.01.2012
-        </div>
       </div>
       <div class="map">
         <a class="art photo" href="https://yandex.ru/maps/org/estetic_clinic/38351094489/?ll=60.633901%2C56.863420&z=16" target="_blank" rel="noopener" aria-label="Estetic Clinic на Яндекс.Картах">
@@ -845,8 +1236,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     <div class="cols">
       <div>
         <a class="brand" href="#top"><span><b>Центр врачебной косметологии</b><small>Екатеринбург</small></span></a>
-        <p style="margin-top:16px;max-width:32ch">Ваше здоровье — наш приоритет. Медицинская косметология в Екатеринбурге с 2012 года.</p>
-        <div class="socials" style="margin-top:14px"><a href="https://vk.com" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></div>
+        <p style="margin-top:16px;max-width:34ch">Медицинская косметология в Екатеринбурге: аппаратные, лазерные и инъекционные методики.</p>
       </div>
       <div>
         <h4>Клиника</h4>
@@ -861,7 +1251,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <h4>Пациентам</h4>
         <ul>
           <li><a href="#services">Услуги</a></li>
-          <li><a href="#services-list">Список услуг</a></li>
+          <li><a href="#price">Прайс-лист</a></li>
           <li><a href="#about">Правила предоставления услуг</a></li>
           <li><a href="#about">Политика конфиденциальности</a></li>
         </ul>
@@ -871,7 +1261,6 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <ul>
           <li>г. Екатеринбург, ул. Учителей, 8к3</li>
           <li><a href="tel:+79122952345">+7 (912)-295-23-45 </a></li>
-          <li><a href="mailto:info@example.ru">info@example.ru</a></li>
         </ul>
       </div>
     </div>
@@ -887,7 +1276,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
     </div>
     <div class="bottom">
       <span>© 2026 Клиника «Центр врачебной косметологии». Имеются противопоказания, необходима консультация специалиста.</span>
-      <span>Демонстрационный макет: адрес, телефоны, имена специалистов, цены и отзывы — примеры для наполнения.</span>
+      <span>Информация на сайте не является публичной офертой.</span>
     </div>
   </div>
 </footer>
