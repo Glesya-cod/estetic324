@@ -405,6 +405,29 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
 .pr .svc-btn h3{font-size:clamp(1.2rem,2vw,1.5rem)}
 .pr .svc-panel{padding-bottom:14px}
 .pr .svc-panel .pr-sub:first-child{margin-top:10px}
+/* --- промо с формой заявки (биоревитализация SKINELLY) --- */
+.promo-form{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius)}
+.promo-form .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,4vw,56px);align-items:center;padding-block:clamp(30px,4vw,54px)}
+.promo-form .eyebrow{margin-bottom:16px}
+.promo-form h2{font-size:clamp(1.7rem,2.9vw,2.5rem);margin-bottom:14px}
+.promo-form .pf-lead{margin-bottom:22px;color:var(--ink-soft)}
+.promo-form ul.pf-list{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:10px}
+.promo-form ul.pf-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-soft)}
+.promo-form ul.pf-list li svg,.promo-form ul.pf-list li .dot{flex:none;width:18px;height:18px;margin-top:3px}
+.promo-form ul.pf-list li .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-deep);margin-top:8px}
+.pf-card{background:var(--sand);border:1px solid var(--edge);border-radius:var(--radius);padding:clamp(22px,3.4vw,34px)}
+.pf-card form{display:grid;gap:14px}
+.pf-field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.pf-field input,.pf-field textarea{width:100%;background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:13px 15px;font:inherit;font-size:15px;color:var(--ink);transition:border-color .16s ease}
+.pf-field input:focus,.pf-field textarea:focus{outline:none;border-color:var(--gold-deep)}
+.pf-field textarea{resize:vertical;min-height:96px}
+.pf-card .btn{width:100%;margin-top:4px}
+.pf-consent{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.pf-consent a{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
+.pf-status{margin-top:12px;font-size:14px;line-height:1.5;display:none}
+.pf-status.ok{display:block;color:#2e6b3a}
+.pf-status.err{display:block;color:#a03a2a}
+@media (max-width:760px){.promo-form .wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -823,6 +846,40 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <p>Номинал на выбор: 5 000, 10 000 или 15 000 ₽. Сертификат оформляется на приёме или по телефону, действует 12 месяцев и не привязан к конкретной процедуре.</p>
       </div>
       <a class="btn" href="https://www.malahit.com/or.html?login=wQoRjv3c&password=kmN821uD&options=%7B%22src%22%3A%22%D0%A1%D0%B0%D0%B9%D1%82%22%7D">Оформить сертификат</a>
+    </div>
+  </div>
+</section>
+
+<section class="promo-form">
+  <div class="wrap">
+    <div class="pf-text">
+      <div class="eyebrow">Запишитесь уже сегодня</div>
+      <h2>Биоревитализация SKINELLY — 7000 ₽</h2>
+      <p class="pf-lead">Оставьте заявку, и администратор клиники свяжется с вами, чтобы подобрать удобное время для записи.</p>
+      <ul class="pf-list">
+        <li><span class="dot"></span><span>Препарат: SKINELLY (Great Britain)</span></li>
+        <li><span class="dot"></span><span>Екатеринбург, клиника Estetic Clinic</span></li>
+        <li><span class="dot"></span><span>Свежая и сияющая кожа уже после первой процедуры</span></li>
+      </ul>
+    </div>
+    <div class="pf-card">
+      <form id="skinely-form" autocomplete="off">
+        <div class="pf-field">
+          <label for="pf-name">Ваше имя</label>
+          <input id="pf-name" name="name" type="text" placeholder="Например, Анна" required>
+        </div>
+        <div class="pf-field">
+          <label for="pf-phone">Телефон</label>
+          <input id="pf-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="pf-field">
+          <label for="pf-comment">Комментарий</label>
+          <textarea id="pf-comment" name="comment" placeholder="Удобное время, вопрос по процедуре или пожелания"></textarea>
+        </div>
+        <button class="btn" type="submit">Отправить заявку</button>
+        <div class="pf-consent">Нажимая на кнопку, вы соглашаетесь с&nbsp;<a href="#contacts">политикой конфиденциальности</a>.</div>
+        <div class="pf-status" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -1250,6 +1307,7 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
         <dl>
           <dt>Адрес</dt><dd>г. Екатеринбург, ул. Учителей, 8к3 </dd>
           <dt>Телефон</dt><dd><a href="tel:+79122952345">+7 (912)-295-23-45 </a></dd>
+          <dt>Почта</dt><dd><a href="mailto:esteticclinik96@mail.ru">esteticclinik96@mail.ru</a></dd>
         </dl>
       </div>
       <div class="map">
@@ -1419,6 +1477,62 @@ footer.site .docs small{display:block;font-size:12.5px;color:#A99C89;margin-top:
       });
     }, {rootMargin:'-45% 0px -50% 0px'});
     sections.forEach(function(s){ if (s) io.observe(s); });
+  }
+
+  var pfForm = document.getElementById('skinely-form');
+  if (pfForm){
+    var status = pfForm.querySelector('.pf-status');
+    var phone = document.getElementById('pf-phone');
+    if (phone){
+      phone.addEventListener('input', function(){
+        var d = phone.value.replace(/\D/g,'');
+        if (d.charAt(0) === '7' || d.charAt(0) === '8') d = d.slice(1);
+        d = d.slice(0,10);
+        var out = '+7';
+        if (d.length) out += ' (' + d.slice(0,3);
+        if (d.length >= 4) out += ') ' + d.slice(3,6);
+        if (d.length >= 7) out += '-' + d.slice(6,8);
+        if (d.length >= 9) out += '-' + d.slice(8,10);
+        phone.value = out;
+      });
+    }
+    pfForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var btn = pfForm.querySelector('.btn');
+      var name = document.getElementById('pf-name').value.trim();
+      var phoneVal = document.getElementById('pf-phone').value.trim();
+      var comment = document.getElementById('pf-comment').value.trim();
+      if (!name || phoneVal.replace(/\D/g,'').length < 10){
+        status.textContent = 'Пожалуйста, заполните имя и корректный телефон.';
+        status.className = 'pf-status err';
+        return;
+      }
+      btn.disabled = true;
+      status.textContent = 'Отправляем…';
+      status.className = 'pf-status ok';
+      var body = new URLSearchParams();
+      body.set('name', name);
+      body.set('phone', phoneVal);
+      body.set('comment', comment);
+      body.set('_subject', 'Новая заявка с сайта: Биоревитализация SKINELLY');
+      fetch('https://formsubmit.co/ajax/esteticclinik96@mail.ru', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},
+        body: body.toString()
+      }).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function(){
+        status.textContent = 'Спасибо! Ваша заявка отправлена. Администратор клиники свяжется с вами в ближайшее время.';
+        status.className = 'pf-status ok';
+        pfForm.reset();
+      }).catch(function(){
+        status.textContent = 'Не удалось отправить заявку. Пожалуйста, позвоните нам по телефону.';
+        status.className = 'pf-status err';
+      }).finally(function(){
+        btn.disabled = false;
+      });
+    });
   }
 })();
 </script>
